@@ -118,7 +118,7 @@ export function createScene(canvas, opts = {}) {
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80);
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.75;
+  scene.environmentIntensity = 0.6;
   scene.add(new THREE.HemisphereLight(0xbfffe6, 0x06231c, 0.9));
   const key = new THREE.DirectionalLight(0xfff1dc, 1.8); key.position.set(4, 6, 8); scene.add(key);
   const rim = new THREE.DirectionalLight(0xd4ff7a, 2.4); rim.position.set(-5, 3, -6); scene.add(rim);
@@ -486,7 +486,7 @@ export function createScene(canvas, opts = {}) {
 
   /* camera views */
   const tmpV = new Vector3(), tmpA = new Vector3(), tmpB = new Vector3(), tA = new Vector3(), tB = new Vector3();
-  const views = { 5: { dist: 7.6, up: 3.6 } };
+  const views = { 1: { dist: 8.8, up: 0.8 }, 2: { dist: 7.8 }, 5: { dist: 7.6, up: 3.6 }, 6: { dist: 8.8 } };
   function viewFor(i, outPos, outTarget) {
     const st = stations[i]; const v = views[i] || {};
     const mob = mobile();
@@ -505,7 +505,7 @@ export function createScene(canvas, opts = {}) {
     composer = new EffectComposer(renderer);
     const bgPass = new RenderPass(copyScene, fsCam); composer.addPass(bgPass);
     const main = new RenderPass(scene, camera); main.clear = false; composer.addPass(main);
-    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.3, 0.3, 1.35); composer.addPass(bloom);
+    bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.2, 0.25, 1.9); composer.addPass(bloom);
     bokeh = new BokehPass(scene, camera, { focus: 7.4, aperture: 0.0012, maxblur: 0.004 }); composer.addPass(bokeh);
     composer.addPass(new OutputPass());
   }
