@@ -20,6 +20,11 @@
   <div class="bg-fallback" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas class="trail-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+  <div class="paw-trail" aria-hidden="true"></div>
+  <div class="progress" aria-hidden="true"><div class="progress-track"><div class="progress-fill"></div><div class="progress-paw"><svg viewBox="0 0 64 64"><g fill="currentColor"><ellipse cx="32" cy="40" rx="11" ry="9.5"/><ellipse cx="18.5" cy="27" rx="4.6" ry="5.8" transform="rotate(-18 18.5 27)"/><ellipse cx="27" cy="19.5" rx="4.6" ry="6"/><ellipse cx="37" cy="19.5" rx="4.6" ry="6"/><ellipse cx="45.5" cy="27" rx="4.6" ry="5.8" transform="rotate(18 45.5 27)"/></g></svg></div></div><span class="progress-pct mono">00</span></div>
+  <div class="intro" aria-hidden="true"><div class="intro-in"><div class="intro-paw"><svg viewBox="0 0 64 64"><g fill="currentColor"><ellipse cx="32" cy="40" rx="11" ry="9.5"/><ellipse cx="18.5" cy="27" rx="4.6" ry="5.8" transform="rotate(-18 18.5 27)"/><ellipse cx="27" cy="19.5" rx="4.6" ry="6"/><ellipse cx="37" cy="19.5" rx="4.6" ry="6"/><ellipse cx="45.5" cy="27" rx="4.6" ry="5.8" transform="rotate(18 45.5 27)"/></g></svg></div><div class="intro-word">Asis <em>Vet</em></div><div class="intro-bar"><i></i></div></div></div>
 
   <header class="nav">
     <a href="#inicio" class="brand" aria-label="Asis Vet, inicio"><img src="/logo.svg" alt="" width="30" height="30" /><span>Asis <em>Vet</em></span></a>
@@ -33,7 +38,8 @@
   </header>
 
   <main>
-    <section id="inicio" class="hero" data-shape="0">
+    <section id="inicio" class="hero" data-station="0">
+      <div class="hero-stage" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow mono reveal">hospital veterinario · los héroes tecámac</p>
         <h1 class="split">Porque ellos también son <em>familia.</em></h1>
@@ -44,7 +50,7 @@
         </div>
         <a class="rating-mini mono reveal" href="https://www.google.com/maps/place/Asis+Vet,+55764+Calle+Bosque+de+las+Caobas,+C.+4,+Secc.+bosques,+Los+Heroes+Tecamac,+55764+M%C3%A9x." target="_blank" rel="noopener">★ 4.5 en Google · 304 reseñas</a>
       </div>
-      <aside class="hero-card glass reveal" aria-label="Asis Vet hoy">
+      <aside class="hero-card glass reveal glow-border" aria-label="Asis Vet hoy">
         <div class="hc-head mono"><span>hoy en asis vet</span><span data-clock>--:--</span></div>
         <div class="hc-node"><span class="dot"></span><div><b data-status-text>Consultando horario…</b><small class="mono" data-status-sub></small></div></div>
         <div class="hc-flow" aria-hidden="true"><svg viewBox="0 0 300 60"><path d="M10 30 C 80 30, 90 8, 150 8 S 220 52, 290 52" /><path d="M10 30 C 80 30, 90 52, 150 52 S 220 8, 290 8" /></svg></div>
@@ -61,7 +67,8 @@
       <span>Consulta general</span><i>✦</i><span>Vacunación</span><i>✦</i><span>Desparasitación</span><i>✦</i><span>Cirugía</span><i>✦</i><span>Urgencias</span><i>✦</i><span>Estética y baño</span><i>✦</i><span>Hospitalización</span><i>✦</i><span>Laboratorio</span><i>✦</i><span>Consulta general</span><i>✦</i><span>Vacunación</span><i>✦</i><span>Desparasitación</span><i>✦</i><span>Cirugía</span><i>✦</i><span>Urgencias</span><i>✦</i><span>Estética y baño</span><i>✦</i><span>Hospitalización</span><i>✦</i><span>Laboratorio</span><i>✦</i>
     </div></div>
 
-    <section id="servicios" class="section" data-shape="1">
+    <section id="servicios" class="section" data-station="1">
+      <span class="sec-line" aria-hidden="true"></span>
       <header class="sec-head">
         <p class="eyebrow mono reveal">01 · servicios</p>
         <h2 class="split">Todo lo que necesita, <em>en un solo lugar.</em></h2>
@@ -135,7 +142,8 @@
       </div>
     </section>
 
-    <section id="nosotros" class="section" data-shape="2">
+    <section id="nosotros" class="section" data-station="2">
+      <span class="sec-line" aria-hidden="true"></span>
       <header class="sec-head">
         <p class="eyebrow mono reveal">02 · por qué elegirnos</p>
         <h2 class="split">Cerca de ti, <em>todos los días.</em></h2>
@@ -174,8 +182,10 @@
       </div>
     </section>
 
-    <section id="urgencias" class="section urg" data-shape="3">
-      <div class="urg-panel reveal">
+    <section id="urgencias" class="section urg" data-station="3">
+      <div class="bubbles" data-bubbles aria-hidden="true"></div>
+      <span class="sec-line" aria-hidden="true"></span>
+      <div class="urg-panel reveal glow-border">
         <div class="urg-pulse" aria-hidden="true"><span></span><span></span><span></span></div>
         <p class="eyebrow mono">03 · urgencias</p>
         <h2 class="split">¿Es una <em>urgencia?</em></h2>
@@ -190,7 +200,8 @@
       </div>
     </section>
 
-    <section id="horario" class="section" data-shape="4">
+    <section id="horario" class="section" data-station="4">
+      <span class="sec-line" aria-hidden="true"></span>
       <header class="sec-head">
         <p class="eyebrow mono reveal">04 · horario</p>
         <h2 class="split">Te esperamos <em>hoy.</em></h2>
@@ -205,7 +216,8 @@
       <p class="tz mono reveal">Hora de la Ciudad de México</p>
     </section>
 
-    <section id="ubicacion" class="section" data-shape="5">
+    <section id="ubicacion" class="section" data-station="5">
+      <span class="sec-line" aria-hidden="true"></span>
       <header class="sec-head">
         <p class="eyebrow mono reveal">05 · ubicación</p>
         <h2 class="split">Fácil de <em>encontrar.</em></h2>
@@ -224,8 +236,10 @@
       </div>
     </section>
 
-    <section id="resenas" class="section reviews" data-shape="2">
-      <div class="rev glass reveal">
+    <section id="resenas" class="section reviews" data-station="6">
+      <div class="bubbles" data-bubbles aria-hidden="true"></div>
+      <span class="sec-line" aria-hidden="true"></span>
+      <div class="rev glass reveal glow-border">
         <p class="eyebrow mono">06 · reseñas</p>
         <div class="rev-score"><span data-count="4.5" data-dec="1">0</span></div>
         <div class="stars big" style="--r:4.5" aria-label="4.5 de 5 estrellas"></div>
@@ -234,14 +248,16 @@
       </div>
     </section>
 
-    <section id="agendar" class="section book" data-shape="6">
+    <section id="agendar" class="section book" data-station="7">
+      <div class="bubbles" data-bubbles aria-hidden="true"></div>
+      <span class="sec-line" aria-hidden="true"></span>
       <header class="sec-head">
         <p class="eyebrow mono reveal">07 · agendar cita</p>
         <h2 class="split">Aparta tu cita <em>en un minuto.</em></h2>
         <p class="sec-sub reveal">Cuéntanos de tu mascota y te confirmamos por WhatsApp.</p>
       </header>
       <div class="book-wrap">
-        <div class="chat glass reveal" data-chat-inline></div>
+        <div class="chat glass reveal glow-border" data-chat-inline></div>
         <div class="book-side reveal">
           <a class="btn btn-lime btn-xl" href="https://wa.me/525560480625?text=Hola%20Asis%20Vet%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota." target="_blank" rel="noopener" data-magnetic>Abrir WhatsApp</a>
           <a class="btn btn-glass btn-xl" href="tel:+525560480625" data-magnetic>Llamar ahora</a>
